@@ -1,0 +1,16 @@
+# Përdorim një imazh tjetër të Maven (më i ri)
+FROM maven:3-eclipse-temurin-17 AS build
+WORKDIR /app
+
+# Kjo parandalon bllokimin e shkarkimit nga rrjeti
+ENV MAVEN_OPTS="-Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.http.retryHandler.count=5"
+
+# Kopjojmë vetëm pom.xml
+COPY pom.xml .
+
+# Shkarkojmë varësitë në një hap të veçantë
+RUN mvn dependency:go-offline -B
+
+# Tani kopjojmë src dhe bëjmë build
+COPY src ./src
+RUN mvn clean package -DskipTests -B

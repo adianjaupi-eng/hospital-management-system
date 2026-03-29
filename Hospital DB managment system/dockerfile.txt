@@ -1,0 +1,16 @@
+# Stage 1: Build - Këtu përdoret një container me Maven
+FROM maven:3.9-eclipse-temurin-17 AS build
+WORKDIR /app
+# Kopjo pom.xml dhe kodin burimor
+COPY pom.xml .
+COPY src ./src
+# Ekzekuto build-in brenda container-it
+RUN mvn clean install -DskipTests
+
+# Stage 2: Runtime - Këtu krijohet image final shumë i lehtë
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+# Kopjo vetëm skedarin .jar që u krijua te Stage 1
+COPY --from=build /app/target/*.jar app.jar
+# Nis aplikacionin
+ENTRYPOINT ["java", "-jar", "app.jar"]

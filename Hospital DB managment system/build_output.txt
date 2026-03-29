@@ -1,0 +1,23 @@
+
+> Task :compileJava
+D:\Hospital DB managment\Hospital DB managment system\src\main\java\com\hospital\security\PqcEncryptionService.java:24: error: cannot find symbol
+        generator.init(new NTRUKeyGenerationParameters(new SecureRandom(), NTRUKeyGenerationParameters.ntruhps2048509));
+                                                                                                      ^
+  symbol:   variable ntruhps2048509
+  location: class NTRUKeyGenerationParameters
+1 error
+
+> Task :compileJava FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 5s
+1 actionable task: 1 executed
